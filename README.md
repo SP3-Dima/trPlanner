@@ -1,6 +1,6 @@
 # Планировщик путешествий
 
-**🌐 Опубликованное приложение (GitHub Pages):** [https://SP3-Dima.github.io/tPlanner/](https://SP3-Dima.github.io/TravPlanner/)
+**🌐 Опубликованное приложение (GitHub Pages):** [https://SP3-Dima.github.io/trPlanner/](https://SP3-Dima.github.io/trPlanner/)
 
 Клиентское веб-приложение для планирования поездок, составления маршрутов по дням и контроля бюджета. Проект выполнен в рамках учебной практики.
 
@@ -61,9 +61,9 @@ travel-planner/
 
 
 Ссылки
-Репозиторий GitHub: https://github.com/SP3-Dima/TravPlanner
+Репозиторий GitHub: https://github.com/SP3-Dima/trPlanner
 
-Опубликованное приложение: https://SP3-Dima.github.io/TravPlanner/
+Опубликованное приложение: https://SP3-Dima.github.io/trPlanner/
 
 Ограничения
 Данные хранятся локально в браузере (LocalStorage) конкретного устройства, не синхронизируются между устройствами и удаляются при очистке кэша браузера.
