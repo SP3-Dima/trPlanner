@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик путешествий</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Мои поездки</h2>
+        <input type="text" id="searchInput" placeholder="Поиск по названию...">
+        <select id="filterSelect">
+            <option value="all">Все</option>
+            <option value="upcoming">Предстоящие</option>
+            <option value="past">Прошедшие</option>
+        </select>
+        <button onclick="openModal('tripModal')">+ Новая поездка</button>
+        <ul id="tripList"></ul>
+    </div>
+
+    <div class="main-content" id="mainContent" style="display:none;">
+        <div class="header">
+            <h1 id="tripTitle"></h1>
+            <div>
+                <button id="btnEditTrip">Редактировать</button>
+                <button class="danger" id="btnDeleteTrip">Удалить поездку</button>
+            </div>
+        </div>
+        
+        <div class="budget-info">
+            <p>Бюджет: <span id="tripBudget"></span> ₽</p>
+            <p>Потрачено: <span id="tripSpent"></span> ₽</p>
+            <p id="budgetStatus"></p>
+        </div>
+
+        <div class="tabs">
+            <button onclick="switchTab('route')" class="active" id="tab-route">Маршрут</button>
+            <button onclick="switchTab('packing')" id="tab-packing">Вещи</button>
+        </div>
+
+        <div id="section-route">
+            <h3>Маршрут по дням</h3>
+            <button onclick="openModal('activityModal')">+ Добавить место</button>
+            <div id="routeList"></div>
+        </div>
+
+        <div id="section-packing" style="display:none;">
+            <h3>Список вещей <span id="packingCounter"></span></h3>
+            <div class="add-packing">
+                <input type="text" id="packingItemInput" placeholder="Что взять?">
+                <button id="btnAddPacking">Добавить</button>
+            </div>
+            <ul id="packingList"></ul>
+        </div>
+    </div>
+
+    <div id="tripModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('tripModal')">&times;</span>
+            <h2>Создать поездку</h2>
+            <form id="tripForm">
+                <input type="text" id="tTitle" placeholder="Название" required>
+                <input type="text" id="tDestination" placeholder="Куда едем?" required>
+                <label>Начало: <input type="date" id="tStart" required></label>
+                <label>Конец: <input type="date" id="tEnd" required></label>
+                <input type="number" id="tBudget" placeholder="Бюджет (₽)" min="0" required>
+                <button type="submit">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="activityModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('activityModal')">&times;</span>
+            <h2>Добавить активность</h2>
+            <form id="activityForm">
+                <label>Дата: <input type="date" id="aDate" required></label>
+                <label>Время: <input type="time" id="aTime" required></label>
+                <input type="text" id="aTitle" placeholder="Место" required>
+                <input type="text" id="aAddress" placeholder="Адрес">
+                <input type="number" id="aCost" placeholder="Стоимость (₽)" min="0" value="0">
+                <button type="submit">Добавить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/trips.js"></script>
+    <script src="js/route.js"></script>
+    <script src="js/packing.js"></script>
+</body>
+</html>
